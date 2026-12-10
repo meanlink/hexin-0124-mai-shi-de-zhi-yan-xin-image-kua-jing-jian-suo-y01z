@@ -1,0 +1,92 @@
+[
+  [
+    "register-bore",
+    {
+      "record_id": "BH-G7",
+      "site": "Ridge-E",
+      "final_cm": 18000,
+      "collar_cm": 160,
+      "datum": "kelly",
+      "condition": "charted"
+    }
+  ],
+  [
+    "ingest-core",
+    {
+      "record_id": "C-12",
+      "bore": "BH-G7",
+      "top_cm": 1000,
+      "bottom_cm": 1800,
+      "recovery": 90,
+      "rock": "shale"
+    }
+  ],
+  [
+    "register-bore",
+    {
+      "record_id": "BH-X2",
+      "site": "Bluff-Y",
+      "final_cm": 18000,
+      "collar_cm": 160,
+      "datum": "kelly",
+      "condition": "charted"
+    }
+  ],
+  [
+    "ingest-core",
+    {
+      "record_id": "C-19",
+      "bore": "BH-X2",
+      "top_cm": 900,
+      "bottom_cm": 1600,
+      "recovery": 90,
+      "rock": "shale"
+    }
+  ],
+  [
+    "measure-tile",
+    {
+      "record_id": "L-89",
+      "core": "C-12",
+      "offset_cm": 20,
+      "residual": 3,
+      "tile_px": 1600,
+      "method": "staff",
+      "status": "analyzed"
+    }
+  ],
+  [
+    "measure-tile",
+    {
+      "record_id": "L-90",
+      "core": "C-19",
+      "offset_cm": 5,
+      "residual": 3,
+      "tile_px": 1600,
+      "method": "staff",
+      "status": "analyzed"
+    }
+  ],
+  [
+    "open-rock-query",
+    {
+      "record_id": "J-7",
+      "origin": "C-12",
+      "start_cm": 1100,
+      "finish_cm": 1350,
+      "target_rock": "shale",
+      "min_overlap": 40,
+      "tolerance": 12
+    }
+  ],
+  [
+    "file-rock-reference",
+    {
+      "record_id": "E-41",
+      "brief": "J-7",
+      "cited_run": "L-90",
+      "reviewer": "高弈",
+      "max_residual": 8
+    }
+  ]
+]
