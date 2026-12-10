@@ -1,0 +1,117 @@
+{
+  "task": "跨井旁证检索：两米页岩层配图选票与晚到作废/幂等重试",
+  "generated_by": "tools/run_workflow.sh",
+  "database": "/workspace/data/service.sqlite3",
+  "reference_layer": {
+    "bore": "BH-REF-ANON",
+    "site": "匿名参考井",
+    "core": "C-REF-SHALE-200",
+    "rock": "shale",
+    "interval_cm": [1000, 1200],
+    "length_cm": 200,
+    "query_record_id": "J-REF-2M",
+    "min_overlap_percent": 60,
+    "tolerance_cm": 2
+  },
+  "coverage_reconciliation": {
+    "method": "exact overlap_cm / 200 cm, integer half-up rounding to the 0.5 percentage-point grid; the retrieval uses 100*overlap//width truncation and displays 60%",
+    "north": {
+      "role": "北孔",
+      "bore": "BH-NORTH",
+      "site": "北孔·岭北",
+      "core": "C-NORTH-TOP121",
+      "survey": "L-NORTH-TOP",
+      "photo_placement": "from layer top downward",
+      "photo_cm": 121,
+      "calibrated_interval_cm": [1000, 1121],
+      "residual_cm": 2,
+      "overlap_cm": 121,
+      "retrieval_reported_percent": 60,
+      "coverage_reconciled_half_percent": "60.5%",
+      "reported_short_by_pp": 0.5,
+      "evidence_feature": "层顶冲刷面，可核实上界划在层顶"
+    },
+    "south": {
+      "role": "南孔",
+      "bore": "BH-SOUTH",
+      "site": "南孔·岭南",
+      "core": "C-SOUTH-BOT121",
+      "survey": "L-SOUTH-BOT",
+      "photo_placement": "from layer bottom upward",
+      "photo_cm": 121,
+      "calibrated_interval_cm": [1079, 1200],
+      "residual_cm": 2,
+      "overlap_cm": 121,
+      "retrieval_reported_percent": 60,
+      "coverage_reconciled_half_percent": "60.5%",
+      "reported_short_by_pp": 0.5,
+      "evidence_feature": "层底矿化带，可认出矿化从该层底部开始"
+    }
+  },
+  "scale_and_memory": {
+    "same_lithology_valid_calibrations_at_query_time": 512,
+    "featured_photos": 2,
+    "outer_decoys_outside_window": 510,
+    "decoy_survey_id_range": ["L-OUT-0001", "L-OUT-0510"],
+    "decoy_intervals_cm_range": [[2000, 2020], [17270, 17290]],
+    "single_streaming_scan_records": 512,
+    "selection_working_set_tracked_peak_bytes": 949,
+    "memory_budget_bytes": 98304,
+    "memory_budget_kib": 96,
+    "within_budget": true
+  },
+  "ticket_selection": {
+    "ticket_id": "E-REF-2M-01",
+    "selected_survey": "L-NORTH-TOP",
+    "selected_bore": "BH-NORTH",
+    "selected_role": "north",
+    "reviewer": "编录员",
+    "max_residual": 2,
+    "issue_idempotency_key": "RK-E-REF-2M-01-ISSUE",
+    "signed_depth_cm": [1000, 1121],
+    "signed_coverage_half_percent": "60.5%",
+    "rule": "Both photos reconcile to 60.5% with residual 2 cm; the system ranking key (-coverage, residual, survey_id) ties on the first two and the deterministic survey-id order places L-NORTH-TOP first; the North scour surface additionally anchors the query window upper bound.",
+    "deferred_evidence": "南孔层底矿化带留待下次调图；北孔作废后南孔仍为可用旁证"
+  },
+  "late_void": {
+    "voided_survey": "L-NORTH-TOP",
+    "command": "void-survey",
+    "role": "admin",
+    "expected_revision": 1,
+    "survey_status_after": "void",
+    "survey_revision_after": 2,
+    "ticket_live_print_after_void": {
+      "command": "print-rock-reference",
+      "exit_code": 2,
+      "http_status": 409,
+      "code": "reference_stale",
+      "detail": "Run cannot support this cross-bore reference"
+    },
+    "ticket_record_still_visible": true,
+    "ticket_revision": 1,
+    "signed_facts_reconstructed_from_revision_history": "out/13-ticket-ledger.json",
+    "ticketed_image_can_testify": false,
+    "other_bore_survey": "L-SOUTH-BOT",
+    "other_bore_status": "analyzed",
+    "other_bore_still_usable": true,
+    "compare_matches_after_void": ["L-SOUTH-BOT"]
+  },
+  "retry_idempotency": {
+    "same_key_retry_response_byte_identical_to_issue": true,
+    "plain_identical_replay_returns_same_row": true,
+    "ticket_row_count": 1,
+    "ticket_revision_after_retries": 1,
+    "cited_run_unchanged": "L-NORTH-TOP",
+    "no_duplicate_ticket": true,
+    "no_image_swap": true
+  },
+  "verification": {
+    "repo_unittest": "63 passed, 0 failed",
+    "acceptance_checks": "34 passed, 0 failed",
+    "acceptance_verifier": "tools/verify_state.py",
+    "ledger_artifact": "out/13-ticket-ledger.json",
+    "reconciliation_artifact": "out/01-reconciliation.json",
+    "command_transcript": "out/workflow-run.log",
+    "reproduce": "bash tools/run_workflow.sh"
+  }
+}
